@@ -1,3 +1,4 @@
+from matplotlib.pylab import rint
 import player
 import die
 import circular_list
@@ -11,10 +12,10 @@ def active_players(players: circular_list.CircularList) -> int:
 
 def list_player_chips(players: circular_list.CircularList):
     for player in players.data:
-        if player.chips == 1:
-            print(f"{player.name} has {player.chips} chip.")
+        if player.chips > 0:
+            print(f"{player.name}: {'⬤ ' * player.chips}")
         else:
-            print(f"{player.name} has {player.chips} chips.")
+            print(f"{player.name}: No chips")
     return None
 
 def player_turn(current_player: player.Player, next_player: player.Player, previous_player: player.Player, die: die.Die):
